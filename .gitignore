@@ -1,0 +1,9 @@
+screenshots/
+verify-report.json
+verify.log
+verify_all.py
+data/verify-eins.js
+data/verify-tfjp.js
+data/SCHEMA-tfjp.md
+*.zip
+_deploy/
