@@ -1,6 +1,6 @@
-# MBTI 탈출 게임 — 8방 × 20스텝 (로컬 완제품)
+# MBTI 탈출 게임 — 8방 × 20스텝
 
-> 상태: **로컬 완성 · 전수 검증 완료.** Cloudflare Pages 배포 / GitHub push / 앱팩 포탈 반영 / 애드센스·서치콘솔 등록은 **아직 안 함** (지시대로 로컬 산출물만).
+> 상태: **배포 완료.** 라이브 https://mbti-escape.pages.dev/ · GitHub `qotjdals147/mbti-escape` (Public, `main`) · Cloudflare Pages 프로젝트 `mbti-escape`(앱팩 공용 계정) · Google AdSense 검토 요청(`준비 중`) · Google Search Console 속성 등록·`sitemap.xml` 제출 · 앱팩 포탈 93번(`v64`) 반영.
 
 ## 산출물
 
@@ -11,7 +11,7 @@
 | `data/rooms-tfjp.js` | T·F·J·P 방 데이터 (80스텝) — 수정 없음 |
 | `data/verify-eins.js` · `data/verify-tfjp.js` | 입력 데이터 스키마 검사기 (node 필요) |
 | `verify_all.py` | Playwright E2E 전수 검증 (모바일 390×844 @2x · PC 1280×800) |
-| `verify-report.json` | 최종 E2E 결과 원본 (assert 1,971건 · 콘솔/페이지 에러 0 · 가로 넘침 0) |
+| `verify-report.json` | 최종 E2E 결과 원본 (assert 1,977건 · 콘솔/페이지 에러 0 · 가로 넘침 0) |
 | `verify.log` | 최종 실행 로그 |
 | `screenshots/` | 필수 7장 + 추가 13장 = 20장 (시각 검수 완료) |
 
@@ -57,11 +57,13 @@ python3 verify_all.py
   - 8방 마스터 카드 + 공유 텍스트 복사 + MBTI 변경(ESTJ→ISTP) 저장
 - PC 1280×800: 8방 160스텝 클린 완주 (전부 Lv.5) + 전 스텝 가로 넘침 검사
 - 딥링크 첫 방문 `?room=F`: 온보딩 없이 F방 진입, 로비 복귀 시 온보딩 표시
-- 결과: **assert 1,971/1,971 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 359/359 통과 · 스텝 완료 320회(160 모바일 + 160 PC, 160개 고유 스텝 전부)**
+- 결과: **assert 1,977/1,977 통과 · 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 359/359 통과 · 스텝 완료 320회(160 모바일 + 160 PC, 160개 고유 스텝 전부)**
 
-## 다음 단계 (아직 안 한 것)
+## 배포·SEO·애드센스
 
-- Cloudflare Pages 배포 (`/mbti-escape` 슬러그 등)
-- GitHub 커밋/푸시
-- 앱팩 포탈 카드 등록
-- 애드센스 코드·`ads.txt` 및 서치콘솔 등록·`sitemap.xml` 제출
+- **라이브**: https://mbti-escape.pages.dev/ (Cloudflare Pages `mbti-escape`, 배포 zip 11파일)
+- **SEO**: `meta description`·`canonical`·OpenGraph·Twitter 카드·JSON-LD(`GameApplication` + `BreadcrumbList` + `FAQPage`), `robots.txt`, `sitemap.xml`(루트 + `?room=E`~`?room=P` + `privacy/`·`terms/`), `og.png`
+- **애드센스**: `ca-pub-1889583966867923` 스크립트 + `google-adsense-account` 메타, 광고 슬롯 2개(로비 하단·결과 화면 하단, 미충전 시 자동 접기), `ads.txt`, `privacy/`·`terms/`
+- **검색 소유권**: `google40c25099bad94a85.html`(Search Console HTML 파일 확인)
+- **포탈**: 앱팩 포탈 93번 파트(퀴즈·게임, `data-part="mbti-escape"`, 🚪, 배지 `방탈출`)로 반영(`v64`)
+- **저장 키**: `mbti-escape-profile-v1` · `mbti-escape-records-v1` · `mbti-escape-sound-v1` (서버 없음 · 100% 무료)
